@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ct33mn4jjwg3"]
+
+[ext_resource type="Script" uid="uid://ddrvlqf7yl24y" path="res://Scripts/main.gd" id="1_rgh2o"]
+[ext_resource type="Texture2D" uid="uid://cnlv5q8mhsjn2" path="res://Assets/Art/dusk_aqueduct.webp" id="2_pbw6q"]
+[ext_resource type="Texture2D" uid="uid://bhvrv5cvjpcmr" path="res://Assets/Art/mossy_stone.png" id="3_v1gob"]
+[ext_resource type="PackedScene" uid="uid://b2dpi7043e6ot" path="res://Scenes/Player.tscn" id="4_jw32o"]
+[ext_resource type="PackedScene" uid="uid://4np4kfhgjylp" path="res://Scenes/Coin.tscn" id="5_pbw6q"]
+[ext_resource type="Shader" path="res://Assets/Art/valley_mist.gdshader" id="6_mist"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mist"]
+shader = ExtResource("6_mist")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqme"]
+size = Vector2(475, 89)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt52v"]
+size = Vector2(722, 89)
+
+[node name="Level1" type="Node2D" unique_id=930667634]
+script = ExtResource("1_rgh2o")
+
+[node name="Backdrop" type="CanvasLayer" parent="." unique_id=2003363565]
+layer = -1
+
+[node name="Valley" type="TextureRect" parent="Backdrop" unique_id=756751109]
+material = SubResource("ShaderMaterial_mist")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pbw6q")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="UpperPlatform" type="StaticBody2D" parent="." unique_id=1845580046]
+position = Vector2(0, 263)
+
+[node name="Stone" type="Sprite2D" parent="UpperPlatform" unique_id=1145938275]
+scale = Vector2(2.9874215, 2.9666667)
+texture = ExtResource("3_v1gob")
+centered = false
+region_enabled = true
+region_rect = Rect2(63, 0, 159, 30)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpperPlatform" unique_id=1667735699]
+position = Vector2(237.5, 44.5)
+shape = SubResource("RectangleShape2D_pdqme")
+
+[node name="LowerPlatform" type="StaticBody2D" parent="." unique_id=1334075500]
+position = Vector2(432, 494)
+
+[node name="Stone" type="Sprite2D" parent="LowerPlatform" unique_id=328090897]
+scale = Vector2(2.9958506, 2.9666667)
+texture = ExtResource("3_v1gob")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerPlatform" unique_id=149251884]
+position = Vector2(361, 44.5)
+shape = SubResource("RectangleShape2D_dt52v")
+
+[node name="CharacterBody2D" parent="." unique_id=723885623 instance=ExtResource("4_jw32o")]
+position = Vector2(109, 177)
+
+[node name="Coin" parent="." unique_id=532653634 instance=ExtResource("5_pbw6q")]
+position = Vector2(922, 413)
+
+[node name="Coin2" parent="." unique_id=1562963868 instance=ExtResource("5_pbw6q")]
+position = Vector2(518, 378)
+
+[node name="Coin3" parent="." unique_id=1597356308 instance=ExtResource("5_pbw6q")]
+position = Vector2(696, 444)
+
+[node name="Coin4" parent="." unique_id=1472821667 instance=ExtResource("5_pbw6q")]
+position = Vector2(1034, 312)

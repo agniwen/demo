@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b2dpi7043e6ot"]
+
+[ext_resource type="Script" uid="uid://c8p76g0b1syb3" path="res://Scripts/player.gd" id="1_88kja"]
+[ext_resource type="SpriteFrames" path="res://Assets/Art/lantern_keeper_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt52v"]
+size = Vector2(84, 130)
+
+[node name="Player" type="CharacterBody2D" unique_id=723885623]
+position = Vector2(-1, 0)
+script = ExtResource("1_88kja")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1492284808]
+position = Vector2(0, 65)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=387468434]
+shape = SubResource("RectangleShape2D_dt52v")
