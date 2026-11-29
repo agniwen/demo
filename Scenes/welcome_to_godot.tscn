@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ct33mn4jjwg3"]
+
+[ext_resource type="Script" uid="uid://ddrvlqf7yl24y" path="res://Scripts/welcome_to_godot.gd" id="1_q17ja"]
+[ext_resource type="PackedScene" uid="uid://b2dpi7043e6ot" path="res://Scenes/character_body_2d.tscn" id="2_8klpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dt52v"]
+size = Vector2(722, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdqme"]
+size = Vector2(475, 20)
+
+[node name="Node2D" type="Node2D" unique_id=930667634]
+script = ExtResource("1_q17ja")
+
+[node name="CharacterBody2D" parent="." unique_id=723885623 instance=ExtResource("2_8klpa")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1334075500]
+position = Vector2(8, 449)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=149251884]
+position = Vector2(785, 55)
+shape = SubResource("RectangleShape2D_dt52v")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1667735699]
+position = Vector2(230, -107)
+shape = SubResource("RectangleShape2D_pdqme")
